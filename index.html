@@ -149,6 +149,8 @@
   font-size: 16px;
   outline: none;
 }
+.zrodlo-mapy { display: block; grid-column: 1 / -1; text-align: center; font: 12px Arial, sans-serif; color: #333; padding: 2px 0; }
+.zrodlo-mapy a { color: #2459a6; text-decoration: underline; }
 #map .leaflet-bottom.leaflet-right {
   bottom: 126px;
 }
@@ -262,14 +264,6 @@
   color: white;
   font-weight: bold;
 }
-.dolne-menu .polityka-link {
-  grid-column: 1 / -1;
-  display: block;
-  padding: 6px;
-  color: #444;
-  text-align: center;
-  font-size: 13px;
-}
    
     </style>
 </head>
@@ -283,7 +277,7 @@
   <button id="otworzFiltry" type="button">Filtruj</button>
   <button id="otworzSlownik" type="button">Słowniczek gwary</button>
   <button id="pokazUlubione" type="button" aria-pressed="false">☆ Pokaż ulubione</button>
-  <a class="polityka-link" href="https://jadogroup.github.io/polityka-prywatnosci/">Polityka prywatności</a>
+  <div class="zrodlo-mapy">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></div>
 </div>
 
 <div id="panelFiltrow" hidden>
@@ -352,7 +346,7 @@
 
 <script>
 
-  const map = L.map('map').setView([52.4064, 16.9252], 13);
+  const map = L.map('map', { attributionControl: false }).setView([52.4064, 16.9252], 13);
 L.tileLayer(
   'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   {
@@ -669,7 +663,7 @@ const pomnik = L.marker([52.408404, 16.957374], {
   })
 })
     .addTo(map)
-    .bindPopup('<b>Most </b><br>Mosty Berdychowskie to dwie nowoczesne kładki pieszo - rowerowe które przerzucono nad Wartą oraz Cybiną, otwarte 28 lutego 2025  roku.' +
+    .bindPopup('<b>Most </b><br>Mosty Berdychowskie to dwie nowoczesne kładki pieszo - rowerowe które przerzucono nad Wartą oraz Cybiną, otwarte 28 lutego 2025 roku.' +
                '<button class="przycisk" onclick="window.open(\'https://www.google.com/maps/dir/?api=1&destination=52.405645008200416,16.948077509829563\', \'_blank\')">' +
   'PROWADŹ' +
   '</button>');
@@ -1720,7 +1714,7 @@ const pomnik = L.marker([52.408404, 16.957374], {
   p(52.4057,16.9344,'<b>„Chmury” — Wisława Szymborska</b> Mural z wierszem poetki na placu Kolegiackim.<br>', 'purple');
   p(52.3945,16.9017,'<b>Wiersz mieszkańców Poznania</b> Mural poetycki stworzony przez poznaniaków na Rynku Łazarskim. Rzeczywista lokalizacja muralu może się różnić — pinezka wskazuje przybliżony punkt rynku.<br>', 'purple');
   p(52.3917,16.9000,'<b>„Jestem do znikania” — Krystyna Miłobędzka</b> Mural z wierszem poetki w okolicy skrzyżowania ulic Stablewskiego i Lodowej. Rzeczywista lokalizacja muralu może się różnić — pinezka wskazuje adres w pobliżu.<br>', 'purple');
-  p(52.3907184,16.9130706,'<b>„Domy przedmieścia” — Zbigniew Herbert</b> Mural poetycki przy ulicy Sikorskiego.<br>', 'purple');
+  p(52.3950,16.9250,'<b>„Domy przedmieścia” — Zbigniew Herbert</b> Mural poetycki przy ulicy Sikorskiego.<br>', 'purple');
   p(52.3976,16.9200,'<b>Wiersz mieszkańców Poznania</b> Mural z tekstem stworzonym przez poznaniaków przy ulicy Fabrycznej.<br>', 'purple');
   p(52.4050,16.9410,'<b>„Rzeka Warta Poznania”</b> Mural poświęcony Warcie, wykonany przez Lagom, Dorotę Piechocińską i Murall Studio przy ulicy Mostowej.<br>', 'purple');
   p(52.407510,16.923120,'<b>Mural „Z życia miasta”</b> Realizacja festiwalu murali z 2025 roku przy ulicy Kantaka 8/9. Rzeczywista lokalizacja muralu może się różnić — pinezka wskazuje adres budynku.<br>', 'purple');
@@ -1759,11 +1753,12 @@ const pomnik = L.marker([52.408404, 16.957374], {
   p(52.384523,16.917962,'<b>Mural Outer Spaces 2012</b> Praca artysty Gola przy ulicy Hetmańskiej 101.<br>', 'purple');
   p(52.386061,16.916737,'<b>Mural Murberton</b> Praca przy ulicy Rolnej 6 na Wildzie.<br>', 'purple');
   p(52.3624335,16.9076079,'<b>Mural Marka Maksimovicha</b> Realizacja przy ulicy Dębina 107.<br>', 'purple');
-  p(52.39608662958998,16.924480708761987,'<b>Mural przy Górnej Wildzie 83A</b> Praca Radosława Barka i Murall Studio na dziedzińcu kamienicy. Trudno dostępne. <br>', 'purple');
+  p(52.3962,16.9245,'<b>Mural przy Górnej Wildzie 83A</b> Praca Radosława Barka i Murall Studio na dziedzińcu kamienicy.<br>', 'purple');
   p(52.42845,16.92472,'<b>Mural Kacpra Kasperskiego</b> Realizacja na rogu ulic Starowiejskiej i Ozimina.<br>', 'purple');
-  p(52.39750822591698,16.92648193170181,'<b>Mural przy Dolnej Wildzie 8</b> Praca znajdująca się na dziedzińcu kamienicy.<br>', 'purple');
+  p(52.3960,16.9300,'<b>Mural przy Dolnej Wildzie 8</b> Praca znajdująca się na dziedzińcu kamienicy.<br>', 'purple');
+  p(52.3960,16.9290,'<b>Mural przy ulicy Świętego Czesława</b> Praca na rogu ulic Świętego Czesława i Poplińskich.<br>', 'purple');
   p(52.380958,16.910400,'<b>„Poznański Czerwiec ’56”</b> Mural Marka Laskowskiego upamiętniający wydarzenia Czerwca 1956 roku. ul. 28 Czerwca 1956 r. 222.<br>', 'purple');
-  p(52.3994838,16.9265930,'<b>„Drzwi”</b> Mural Reformy Nieruchomości i Murall Studio przy ulicy Niedziałkowskiego 1.<br>', 'purple');
+  p(52.3960,16.9300,'<b>„Drzwi”</b> Mural Reformy Nieruchomości i Murall Studio przy ulicy Niedziałkowskiego 1.<br>', 'purple');
   p(52.3930,16.9290,'<b>Mural Outer Spaces 2012</b> Praca duetu Sten&Lex przy ulicy Przemysłowej 21.<br>', 'purple');
   p(52.4357,16.9377,'<b>„Strajk w Stoczni Gdańskiej 1980”</b> Mural Moniki Rygielskiej przy osiedlu Wichrowe Wzgórze 3. To jeden z największych murali w Poznaniu.<br>', 'purple');
   p(52.4366,16.9316,'<b>Mural upamiętniający Powstanie Wielkopolskie</b> Praca przy osiedlu Wichrowe Wzgórze 22.<br>', 'purple');
@@ -1779,6 +1774,7 @@ const pomnik = L.marker([52.408404, 16.957374], {
   p(52.3969,16.8720,'<b>Stary Marych</b> Mural z legendarnym poznańskim gawędziarzem, pełen lokalnych akcentów. ul. Konfederacka 4.<br>', 'purple');
   p(52.41001132509484,16.933997378252673,'<b>Poznańskie Koziołki</b>mural<br>', 'purple');
   p(52.40080742572316, 16.95223424929283,'<b>Mural "Erasmus - Okno Na Świat"</b>Mural przedstawiający znane miejsca na świecie<br>', 'purple');
+
 
 
 
@@ -1856,7 +1852,7 @@ p(52.409694,16.932369,'<b>Popiersie Romana Wilhelmiego</b> Rzeźba aktora na skw
 p(52.404700,16.918500,'<b>Paw z dziewczynką</b> Rzeźba Anny Krzymańskiej nad stawem w Parku Karola Marcinkowskiego. Współrzędne orientacyjne — rzeczywista lokalizacja może się nieznacznie różnić.<br>', 'orange');
 p(52.407110,16.942220,'<b>Wiedźma z Chwaliszewa</b> Rzeźba Alicji Białej w Parku Stare Koryto Warty. Współrzędne orientacyjne — rzeczywista lokalizacja w parku może się różnić.<br>', 'orange');
 p(52.403500,16.889890,'<b>Leżąca w słońcu</b> Rzeźba Anny Rodzińskiej na placu Kazimierza Nowakowskiego. Współrzędne orientacyjne — rzeczywista lokalizacja na placu może się różnić.<br>', 'orange');
-p(52.3917887,16.9282382,'<b>Krzyż Papieski</b> Upamiętnia mszę odprawioną przez Jana Pawła II w 1983 roku. Park Jana Pawła II, w miejscu dawnego ołtarza polowego. Współrzędne orientacyjne.<br>', 'orange');
+p(52.391000,16.927590,'<b>Krzyż Papieski</b> Upamiętnia mszę odprawioną przez Jana Pawła II w 1983 roku. Park Jana Pawła II, w miejscu dawnego ołtarza polowego. Współrzędne orientacyjne.<br>', 'orange');
 p(52.409552,16.918843,'<b>Ławeczka Stanisława Kozierowskiego</b> Pomnik-ławeczka profesora i współzałożyciela Uniwersytetu Poznańskiego. Ulica Fredry, przy Wydziale Filologii Polskiej i Klasycznej UAM.<br>', 'orange');
 p(52.414444,16.883806,'<b>Ławeczka Michała Sobeskiego</b> Pomnik-ławeczka filozofa i współzałożyciela Uniwersytetu Poznańskiego. Kampus Ogrody UAM, ulica Szamarzewskiego 89.<br>', 'orange');
 p(52.408047,16.916103,'<b>Ławeczka Heliodora Święcickiego</b> Pomnik-ławeczka pierwszego rektora Uniwersytetu Poznańskiego. Przy Collegium Minus, ulica Wieniawskiego 1.<br>', 'orange');
@@ -1930,7 +1926,7 @@ p(52.4210,16.9660,'<b>Tablica żołnierzy 14. Pułku Artylerii Lekkiej</b> Park 
 p(52.4210,16.9660,'<b>Tablica żołnierzy 7. Batalionu Telegraficznego</b> Park Cytadela. Źródło nie wskazuje dokładnego punktu tablicy — rzeczywista lokalizacja pinezki może się różnić.<br>', 'orange');
 p(52.4210,16.9660,'<b>Tablica upamiętniająca miejsce straceń z lat 1939–1940</b> Lasek Dębiński. Wykaz IPN wskazuje teren, nie dokładny punkt — rzeczywista lokalizacja pinezki może się różnić.<br>', 'orange');
 p(52.4100,16.9170,'<b>Tablica upamiętniająca ofiary Poznańskiego Czerwca 1956</b> Budynek Komendy Wojewódzkiej Policji przy ul. Kochanowskiego 2A. Pinezka wskazuje adres budynku.<br>', 'orange');
-p(52.3929709,16.9143648,'<b>Tablica pamięci ofiar Poznańskiego Czerwca 1956</b> Brama dawnych Zakładów Naprawczych Taboru Kolejowego przy ul. Roboczej.<br>', 'orange');
+p(52.3910,16.9150,'<b>Tablica pamięci ofiar Poznańskiego Czerwca 1956</b> Brama dawnych Zakładów Naprawczych Taboru Kolejowego przy ul. Roboczej. Współrzędne są orientacyjne, ponieważ źródło nie podaje numeru bramy.<br>', 'orange');
 p(52.3830,16.9230,'<b>Tablica pamięci Poznańskiego Czerwca 1956 przy bramie HCP</b> Ul. 28 Czerwca 1956 nr 223/229. Pinezka wskazuje adres zakładu.<br>', 'orange');
 p(52.4100,16.9170,'<b>Tablica pamięci ofiar Poznańskiego Czerwca 1956</b> Szpital im. Franciszka Raszei, ul. Mickiewicza 2. Pinezka wskazuje adres szpitala.<br>', 'orange');
 p(52.4140,16.9050,'<b>Tablica Romka Strzałkowskiego</b> Róg ulic Dąbrowskiego i Romka Strzałkowskiego. Współrzędne wskazują rejon skrzyżowania; dokładne miejsce tablicy może się różnić.<br>', 'orange');
@@ -1965,21 +1961,6 @@ p(52.41148729045683,16.948519747522873,'<b>Podziemia Katedry Poznańskiej</b><br
 p(52.40788008603898,16.90457351606772,'<b>Muzeum Historii Zoo</b><br>Wystawa o historii poznańskiego zoo, mieszcząca się w zabytkowej Lwiarni na terenie Starego Zoo przy ulicy Zwierzynieckiej 19.<br><a class="strona" href="https://zoo.poznan.pl/muzeum-historii-zoo/" target="_blank" rel="noopener noreferrer">STRONA</a>', 'brown');
 p(52.41004603339247,16.934723779126678,'<b>Muzeum Dawnego Poznania</b><br>Interaktywna ekspozycja o początkach Poznania i historii średniowiecznej Polski.<br><a class="strona" href="https://muzeumpoznania.pl/" target="_blank" rel="noopener noreferrer">STRONA</a>', 'brown');
 
-p(52.40114030853704,16.927950864769176,'<b>Stary Browar</b> Nowoczesne centrum handlowe położone w centrum Poznania.<br>', 'black');
-p(52.40048589135424,16.994782468202658,'<b>Nowe Zoo</b> Rozległy kompleks zoologiczny.<br>', 'green');
-p(52.40544855790098,16.974646353571178,'<b>Termy Maltańskie</b> Aquapark, baseny sportowe oraz strefa saun.<br>', 'black');
-p(52.40850243008262,16.95710297837117,'<b>Kolejka Parkowa Maltanka</b> Kolejka prowadząca od okoli Ronda Śródka do Nowego Zoo, działająca w sezonie letnim.<br>', 'black');
-p(52.39985061965634,16.97930993900616,'<b>Malta Ski</b> Atrakcje sportowe nad Maltą, zależne od sezonu i pogody.<br>', 'black');
-p(52.42231137893991,16.902752417820015,'<b>Park Sołacki</b> Rozległy park z jeziorami.<br>', 'green');
-p(52.399695911524084,16.90149866311124,'<b>Park Wilsona</b> Klimatyczny park otoczony kamienicami i palmiarnią.<br>', 'green');
-p(52.4738263703266,16.783399420740306,'<b>Kąpielisko Plaża Parkowa w Kiekrzu</b>Plaża nad jeziorem.<br>', 'green');
-p(52.4287851005581,16.87673794577987,'<b>Kąpielisko Rusałka</b> Plaża nad jeziorem.<br>', 'green');
-p(52.39833128124664,16.97849319902259,'<b>Kopiec Wolności</b>Punkt widokowy nad Maltą. Wejście na szczyt jest udostępniane tylko przy wybranych świętach i uroczystościach..<br>', 'green');
-p(52.36445552914265,16.866756833506034,'<b>Szachty</b> Park ze stawami i wieżą widokową.<br>', 'green');
-p(52.47535114446894,16.922657330211358,'<b>Rezerwat Meteoryt Morasko</b> leśny rezerwat z kraterami meteorytowymi.<br>', 'green');
-p(52.404495302060695,16.921658920589802,'<b>Taras widokowy UEP w Collegium Altum</b> Taras widokowy z poanoramą miasta. Przed wizytą należy sprawdzić ceny biletów oraz godziny otwacia.<br>', 'black');
-
-  
   const poleWyszukiwania = document.getElementById('searchBox');
 const panelFiltrow = document.getElementById('panelFiltrow');
 
@@ -2004,8 +1985,7 @@ function kategoriaPunktu(punkt) {
 
 const zdjeciaObiektow = {
   // Przykład: 'Ratusz': 'zdjecia/ratusz.jpg',
-  'Pomnik Kotwica': 'kotwica.jpg', 
-  '„Drzwi”': 'zmuraldrzwi.jpg',
+  'Pomnik Kotwica': 'kotwica.jpg',
 };
 const KLUCZ_ULUBIONYCH = 'gdzieWpoznaniuUlubione';
 let ulubioneIds = new Set();
@@ -2938,3 +2918,4 @@ pokazSlowa();
 
 </body>
 </html>
+
